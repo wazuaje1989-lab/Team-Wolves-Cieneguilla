@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Wolves Cieneguilla | Academia y Club de Baloncesto</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Teko / Anton para títulos deportivos y Inter para textos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Teko', 'sans-serif'],
+                    },
+                    colors: {
+                        wolf: {
+                            black: '#07050a',
+                            dark: '#100c18',
+                            card: '#161122',
+                            purple: '#7c3aed',
+                            purpleGlow: '#9333ea',
+                            magenta: '#ec4899',
+                            cyan: '#06b6d4',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-glow': 'radial-gradient(circle at 75% 25%, rgba(147, 51, 234, 0.32) 0%, rgba(236, 72, 153, 0.16) 35%, rgba(6, 182, 212, 0.12) 60%, rgba(7, 5, 10, 1) 100%)',
+                        'grid-pattern': 'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #07050a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .bg-grid {
+            background-size: 40px 40px;
+        }
+
+        .neon-text-purple {
+            text-shadow: 0 0 20px rgba(147, 51, 234, 0.6);
+        }
+
+        .neon-text-cyan {
+            text-shadow: 0 0 18px rgba(6, 182, 212, 0.65);
+        }
+
+        .neon-border-gradient {
+            position: relative;
+            background: #161122;
+            border-radius: 1rem;
+        }
+
+        .neon-border-gradient::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 1.05rem;
+            padding: 1px;
+            background: linear-gradient(135deg, #9333ea, #ec4899, #06b6d4);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.45;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .neon-border-gradient:hover::before {
+            opacity: 1;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(236, 72, 153, 0.45); }
+            50% { box-shadow: 0 0 24px rgba(6, 182, 212, 0.7); }
+        }
+        .badge-glow {
+            animation: pulseGlow 2.8s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-wolf-magenta selection:text-white">
+
+    <!-- 1. NAVEGACIÓN (HEADER) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-wolf-black/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl overflow-hidden bg-wolf-dark p-0.5 border border-wolf-purpleGlow/60 shadow-[0_0_12px_rgba(147,51,234,0.65)] group-hover:scale-105 transition-transform duration-300 shrink-0">
+                        <img src="1000773440.png" alt="Logo Oficial Team Wolves Cieneguilla" class="w-full h-full object-cover rounded-lg" onerror="this.src='https://placehold.co/96x96/161122/ec4899?text=WOLVES'">
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display text-2xl sm:text-3xl font-bold tracking-wider text-white">TEAM <span class="text-transparent bg-clip-text bg-gradient-to-r from-wolf-purpleGlow via-wolf-magenta to-wolf-cyan">WOLVES</span></span>
+                        <span class="text-[10px] sm:text-xs font-semibold tracking-[0.25em] text-wolf-cyan uppercase">Cieneguilla</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-7">
+                    <a href="#inicio" class="text-sm font-semibold text-gray-300 hover:text-wolf-cyan transition-colors">Inicio</a>
+                    <a href="#categorias" class="text-sm font-semibold text-gray-300 hover:text-wolf-cyan transition-colors">Categorías</a>
+                    <a href="#logros" class="text-sm font-semibold text-gray-300 hover:text-wolf-cyan transition-colors">Logros</a>
+                    <a href="#galeria" class="text-sm font-semibold text-gray-300 hover:text-wolf-cyan transition-colors">Galería</a>
+                    <a href="#sede-horarios" class="text-sm font-semibold text-gray-300 hover:text-wolf-cyan transition-colors">Horarios</a>
+                    <a href="#reglas" class="text-sm font-semibold text-gray-300 hover:text-wolf-cyan transition-colors">Reglas</a>
+                    <a href="#inscripciones" class="px-5 py-2.5 rounded-full text-sm font-bold bg-gradient-to-r from-wolf-purple to-wolf-magenta hover:from-wolf-magenta hover:to-wolf-cyan text-white shadow-lg shadow-wolf-purple/30 transition-all duration-300 transform hover:-translate-y-0.5">
+                        Inscripciones
+                    </a>
+                </nav>
+
+                <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-colors">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-wolf-dark border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-wolf-cyan">Inicio</a>
+            <a href="#categorias" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-wolf-cyan">Categorías</a>
+            <a href="#logros" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-wolf-cyan">Logros</a>
+            <a href="#galeria" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-wolf-cyan">Galería</a>
+            <a href="#sede-horarios" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-wolf-cyan">Horarios</a>
+            <a href="#reglas" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-gray-200 hover:bg-white/5 hover:text-wolf-cyan">Reglas</a>
+            <a href="#inscripciones" class="mobile-link block text-center mt-4 px-5 py-3 rounded-xl font-bold bg-gradient-to-r from-wolf-purple to-wolf-magenta text-white">
+                ¡Únete a la Manada!
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-28 pb-20 bg-hero-glow overflow-hidden">
+        <div class="absolute inset-0 bg-grid-pattern bg-grid opacity-60 pointer-events-none"></div>
+        <div class="absolute top-1/4 -left-24 w-72 h-72 bg-wolf-purple/25 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-0 w-80 h-80 bg-wolf-cyan/20 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-wolf-card border border-wolf-magenta/60 badge-glow mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-wolf-cyan animate-ping"></span>
+                        <span class="text-xs sm:text-sm font-bold tracking-wide text-white uppercase">
+                            Temporada Verano 2027 &bull; <span class="text-wolf-cyan">Inscripciones Abiertas</span>
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-bold uppercase tracking-tight leading-[0.95] text-white mb-6">
+                        Que el trabajo haga el <span class="text-transparent bg-clip-text bg-gradient-to-r from-wolf-purpleGlow via-wolf-magenta to-wolf-cyan neon-text-purple">ruido</span>, no la boca.
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+                        <strong class="text-white">Academia y Club de Baloncesto en Cieneguilla, Lima.</strong> Formamos atletas con disciplina, mentalidad ganadora y pasión en la cancha.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#inscripciones" class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-base bg-gradient-to-r from-wolf-purple via-wolf-magenta to-wolf-purpleGlow bg-[length:200%_auto] hover:bg-right text-white shadow-xl shadow-wolf-magenta/25 transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-1">
+                            <i data-lucide="flame" class="w-5 h-5"></i>
+                            Únete a la Manada
+                        </a>
+                        <a href="https://wa.me/51936132267?text=Hola%20Team%20Wolves%20Cieneguilla%2C%20deseo%20informaci%C3%B3n%20sobre%20las%20inscripciones%20Verano%202027" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-base bg-white/5 hover:bg-white/10 border border-wolf-cyan/50 text-wolf-cyan transition-all duration-300 flex items-center justify-center gap-2 backdrop-blur-sm">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            Información de Contacto
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display text-3xl sm:text-4xl font-bold text-white">+10</div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider">Categorías</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-3xl sm:text-4xl font-bold text-wolf-magenta">4+</div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider">Podios 2026</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-3xl sm:text-4xl font-bold text-wolf-cyan">100%</div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider">Actitud Lobo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-wolf-purple via-wolf-magenta to-wolf-cyan rounded-3xl blur opacity-40 animate-pulse"></div>
+                        <div class="relative bg-wolf-dark border border-white/15 rounded-3xl p-8 text-center shadow-2xl overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-wolf-magenta/10 rounded-full blur-2xl"></div>
+                            <div class="w-full max-w-[16rem] aspect-[4/3] mx-auto mb-6 rounded-2xl bg-wolf-card p-1.5 shadow-[0_0_25px_rgba(236,72,153,0.45)] border-2 border-wolf-purpleGlow/50 flex items-center justify-center overflow-hidden">
+                                <img src="1000773440.png" alt="Logo Oficial Team Wolves Cieneguilla" class="w-full h-full object-contain rounded-xl" onerror="this.src='https://placehold.co/320x240/161122/ec4899?text=TEAM+WOLVES'">
+                            </div>
+                            <div class="inline-block px-3 py-1 rounded-md bg-white/5 border border-white/10 text-wolf-cyan text-xs font-bold tracking-widest uppercase mb-2">
+                                Club Oficial &bull; Lima, Perú
+                            </div>
+                            <h2 class="font-display text-4xl font-bold tracking-wider text-white">MANADA WOLVES</h2>
+                            <p class="text-sm text-gray-400 mt-2">Sede Principal: Losa Zona E (Parque Pétreo), Cieneguilla</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SOBRE NOSOTROS / IDENTIDAD -->
+    <section class="py-20 bg-wolf-dark relative border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="neon-border-gradient p-8 sm:p-12 lg:p-16 reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5">
+                        <span class="text-wolf-magenta font-bold text-sm uppercase tracking-widest">Nuestra Identidad</span>
+                        <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white mt-2 leading-tight">
+                            “Yo no compito con nadie, <span class="text-wolf-cyan neon-text-cyan">mi rival soy yo mismo.</span>”
+                        </h2>
+                    </div>
+                    <div class="lg:col-span-7 space-y-5 text-gray-300 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            En <strong class="text-white">Team Wolves Cieneguilla</strong> somos más que un club de baloncesto: somos una familia deportiva enfocada en potenciar el talento de niños, jóvenes y adultos a través de la constancia, el respeto y la superación personal.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                                <i data-lucide="target" class="w-6 h-6 text-wolf-purpleGlow mb-2"></i>
+                                <h3 class="font-bold text-white text-sm">Formación Integral</h3>
+                                <p class="text-xs text-gray-400 mt-1">Fundamentos técnicos y valores dentro y fuera de la cancha.</p>
+                            </div>
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                                <i data-lucide="shield-check" class="w-6 h-6 text-wolf-magenta mb-2"></i>
+                                <h3 class="font-bold text-white text-sm">Disciplina</h3>
+                                <p class="text-xs text-gray-400 mt-1">Compromiso en cada entrenamiento y puntualidad total.</p>
+                            </div>
+                            <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                                <i data-lucide="zap" class="w-6 h-6 text-wolf-cyan mb-2"></i>
+                                <h3 class="font-bold text-white text-sm">Alto Rendimiento</h3>
+                                <p class="text-xs text-gray-400 mt-1">Preparación física y táctica para ligas competitivas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CATEGORÍAS -->
+    <section id="categorias" class="py-24 bg-wolf-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-wolf-cyan font-bold text-sm uppercase tracking-widest">Divisiones Oficiales</span>
+                <h2 class="font-display text-5xl sm:text-6xl font-bold uppercase text-white mt-1">Nuestras Categorías</h2>
+                <p class="text-gray-400 mt-3">Desde los primeros botes hasta la competencia mayor. Encuentra tu lugar en la manada.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal" id="category-filters">
+                <button data-filter="all" class="filter-btn active px-6 py-2.5 rounded-full text-sm font-bold bg-gradient-to-r from-wolf-purple to-wolf-magenta text-white shadow-lg shadow-wolf-purple/25 transition-all">
+                    Todas
+                </button>
+                <button data-filter="formativas" class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold bg-wolf-card border border-white/10 text-gray-300 hover:border-wolf-cyan hover:text-white transition-all">
+                    Formativas
+                </button>
+                <button data-filter="juveniles" class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold bg-wolf-card border border-white/10 text-gray-300 hover:border-wolf-cyan hover:text-white transition-all">
+                    Juveniles
+                </button>
+                <button data-filter="mayores" class="filter-btn px-6 py-2.5 rounded-full text-sm font-bold bg-wolf-card border border-white/10 text-gray-300 hover:border-wolf-cyan hover:text-white transition-all">
+                    Mayores
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal" id="categories-grid">
+                <div class="category-card bg-wolf-card border border-white/10 rounded-2xl p-6 hover:border-wolf-cyan/60 transition-all duration-300 hover:-translate-y-1.5 group" data-branch="formativas">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-wolf-cyan/15 text-wolf-cyan uppercase">Formativas</span>
+                        <i data-lucide="dribbble" class="w-5 h-5 text-wolf-cyan group-hover:rotate-45 transition-transform"></i>
+                    </div>
+                    <h3 class="font-display text-3xl font-bold text-white mb-2">Infantiles Mixto</h3>
+                    <p class="text-sm text-gray-400 mb-4">Base técnica, coordinación y amor por el juego en equipo.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white">U10 Mixto</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white">U11</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white">U12 Mixto</span>
+                    </div>
+                </div>
+
+                <div class="category-card bg-wolf-card border border-white/10 rounded-2xl p-6 hover:border-wolf-magenta/60 transition-all duration-300 hover:-translate-y-1.5 group" data-branch="formativas">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-wolf-magenta/15 text-wolf-magenta uppercase">Formativas</span>
+                        <i data-lucide="star" class="w-5 h-5 text-wolf-magenta group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h3 class="font-display text-3xl font-bold text-white mb-2">Formativa Femenina</h3>
+                    <p class="text-sm text-gray-400 mb-4">Desarrollo competitivo femenino desde temprana edad.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white">U12 Femenino</span>
+                    </div>
+                </div>
+
+                <div class="category-card bg-wolf-card border border-white/10 rounded-2xl p-6 hover:border-wolf-purpleGlow/60 transition-all duration-300 hover:-translate-y-1.5 group" data-branch="juveniles">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-wolf-purple/25 text-purple-300 uppercase">Juveniles</span>
+                        <i data-lucide="flame" class="w-5 h-5 text-wolf-purpleGlow"></i>
+                    </div>
+                    <h3 class="font-display text-3xl font-bold text-white mb-2">Juvenil Varones</h3>
+                    <p class="text-sm text-gray-400 mb-4">Intensidad táctica, lectura de juego y preparación para torneos.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white">U14 Varones</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white">U15 Varones</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white">U16 Varones</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white">U17 Varones</span>
+                    </div>
+                </div>
+
+                <div class="category-card bg-wolf-card border border-white/10 rounded-2xl p-6 hover:border-wolf-magenta/60 transition-all duration-300 hover:-translate-y-1.5 group" data-branch="juveniles">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-wolf-magenta/15 text-wolf-magenta uppercase">Juveniles</span>
+                        <i data-lucide="sparkles" class="w-5 h-5 text-wolf-magenta"></i>
+                    </div>
+                    <h3 class="font-display text-3xl font-bold text-white mb-2">Juvenil Femenino</h3>
+                    <p class="text-sm text-gray-400 mb-4">Representación destacada en copas metropolitanas y desarrollo.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white">U17 Femenino</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-white">U19 Femenino</span>
+                    </div>
+                </div>
+
+                <div class="category-card bg-wolf-card border border-white/10 rounded-2xl p-6 hover:border-wolf-cyan/60 transition-all duration-300 hover:-translate-y-1.5 group md:col-span-2 lg:col-span-2" data-branch="mayores">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-wolf-cyan/15 text-wolf-cyan uppercase">Mayores / Élite</span>
+                        <i data-lucide="trophy" class="w-5 h-5 text-wolf-cyan"></i>
+                    </div>
+                    <h3 class="font-display text-3xl font-bold text-white mb-2">Categorías Mayores</h3>
+                    <p class="text-sm text-gray-400 mb-4">Máximo nivel competitivo en ligas de Lima Sur y torneos abiertos.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 rounded-lg bg-gradient-to-r from-wolf-purple/20 to-wolf-cyan/20 border border-wolf-cyan/40 text-sm font-bold text-white">U23</span>
+                        <span class="px-4 py-2 rounded-lg bg-gradient-to-r from-wolf-magenta/20 to-wolf-purple/20 border border-wolf-magenta/40 text-sm font-bold text-white">Damas Libre</span>
+                        <span class="px-4 py-2 rounded-lg bg-white/5 border border-white/20 text-sm font-bold text-white">Libre</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PALMARÉS Y LOGROS DESTACADOS -->
+    <section id="logros" class="py-24 bg-wolf-dark relative border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 reveal">
+                <div>
+                    <span class="text-wolf-magenta font-bold text-sm uppercase tracking-widest">Orgullo de Cieneguilla</span>
+                    <h2 class="font-display text-5xl sm:text-6xl font-bold uppercase text-white mt-1">Palmarés y Logros 2026</h2>
+                </div>
+                <p class="text-gray-400 max-w-md mt-2 md:mt-0">Resultados que respaldan nuestro trabajo constante en cada entrenamiento.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <div class="bg-wolf-card border border-wolf-cyan/30 rounded-2xl p-6 relative overflow-hidden hover:border-wolf-cyan transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-wolf-cyan/15 text-wolf-cyan flex items-center justify-center mb-4">
+                        <i data-lucide="medal" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-wolf-cyan uppercase tracking-wider">Noviembre 2026</span>
+                    <h3 class="font-display text-3xl font-bold text-white mt-1">3.º Puesto Liga Lima Sur</h3>
+                    <p class="text-sm text-gray-300 mt-2">Categoría <strong class="text-white">U23</strong>. Podio regional demostrando el gran nivel de nuestra división mayor.</p>
+                </div>
+
+                <div class="bg-wolf-card border border-wolf-purpleGlow/40 rounded-2xl p-6 relative overflow-hidden hover:border-wolf-purpleGlow transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-wolf-purple/25 text-purple-300 flex items-center justify-center mb-4">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-purple-300 uppercase tracking-wider">Torneo Mixto</span>
+                    <h3 class="font-display text-3xl font-bold text-white mt-1">Campeones Torneo U12 Mixto</h3>
+                    <p class="text-sm text-gray-300 mt-2">Categoría <strong class="text-white">U12 Mixto</strong>. Gran campaña consolidando nuestro juego en equipo.</p>
+                </div>
+
+                <div class="bg-wolf-card border border-wolf-magenta/40 rounded-2xl p-6 relative overflow-hidden hover:border-wolf-magenta transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-wolf-magenta/20 text-wolf-magenta flex items-center justify-center mb-4">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-wolf-magenta uppercase tracking-wider">Colegio Skinner</span>
+                    <h3 class="font-display text-3xl font-bold text-white mt-1">Campeones U14 Varones</h3>
+                    <p class="text-sm text-gray-300 mt-2">Torneo <strong class="text-white">Colegio Skinner</strong>. Dominio en la categoría juvenil consolidando nuestro trabajo formativo.</p>
+                </div>
+
+                <div class="bg-wolf-card border border-wolf-cyan/40 rounded-2xl p-6 relative overflow-hidden hover:border-wolf-cyan transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-wolf-cyan/20 text-wolf-cyan flex items-center justify-center mb-4">
+                        <i data-lucide="crown" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-wolf-cyan uppercase tracking-wider">Doble Título</span>
+                    <h3 class="font-display text-3xl font-bold text-white mt-1">Bicampeón Torneo U11 Mixto</h3>
+                    <p class="text-sm text-gray-300 mt-2">Categoría <strong class="text-white">U11 Mixto</strong>. El futuro de la manada levantando la copa por partida doble.</p>
+                </div>
+
+                <div class="bg-wolf-card border border-wolf-purpleGlow/40 rounded-2xl p-6 relative overflow-hidden hover:border-wolf-purpleGlow transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-wolf-purple/25 text-purple-300 flex items-center justify-center mb-4">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-purple-300 uppercase tracking-wider">LPB Ate</span>
+                    <h3 class="font-display text-3xl font-bold text-white mt-1">Campeón U12 Torneo LPB Ate</h3>
+                    <p class="text-sm text-gray-300 mt-2">Categoría <strong class="text-white">U12</strong>. Título conquistado con garra y talento en el torneo LPB Ate.</p>
+                </div>
+
+                <div class="bg-wolf-card border border-wolf-magenta/40 rounded-2xl p-6 relative overflow-hidden hover:border-wolf-magenta transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-wolf-magenta/20 text-wolf-magenta flex items-center justify-center mb-4">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xs font-bold text-wolf-magenta uppercase tracking-wider">Torneo 24/7 Independencia</span>
+                    <h3 class="font-display text-3xl font-bold text-white mt-1">Campeones U10 Mixto</h3>
+                    <p class="text-sm text-gray-300 mt-2">Categoría <strong class="text-white">U10 Mixto</strong>. Nuestros más pequeños brillando en el torneo 24/7 Independencia.</p>
+                </div>
+
+                <div class="bg-wolf-card border border-white/15 rounded-2xl p-6 relative overflow-hidden hover:border-wolf-cyan transition-all md:col-span-2 lg:col-span-3 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-wolf-purple to-wolf-magenta text-white flex items-center justify-center">
+                        <i data-lucide="award" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-wolf-cyan uppercase tracking-wider">Destacados por Categoría</span>
+                        <h3 class="font-display text-3xl font-bold text-white mt-1">Subcampeones por Categoría</h3>
+                        <p class="text-sm text-gray-300 mt-1">Presencia constante en finales y podios competitivos en nuestras diferentes categorías formativas, juveniles y mayores.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5.5 GALERÍA OFICIAL DE FOTOS -->
+    <section id="galeria" class="py-24 bg-wolf-black relative border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-wolf-magenta font-bold text-sm uppercase tracking-widest">Momentos en la Cancha</span>
+                <h2 class="font-display text-5xl sm:text-6xl font-bold uppercase text-white mt-1">Galería Oficial</h2>
+                <p class="text-gray-400 mt-3">Revive la energía, los partidos, los campeonatos y el trabajo en equipo de la manada.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-12 reveal" id="gallery-filters">
+                <button data-gallery-filter="all" class="gallery-filter-btn active px-6 py-2.5 rounded-full text-sm font-bold bg-gradient-to-r from-wolf-purple to-wolf-magenta text-white shadow-lg shadow-wolf-purple/25 transition-all">
+                    Todas
+                </button>
+                <button data-gallery-filter="torneos" class="gallery-filter-btn px-6 py-2.5 rounded-full text-sm font-bold bg-wolf-card border border-white/10 text-gray-300 hover:border-wolf-cyan hover:text-white transition-all">
+                    Torneos y Partidos
+                </button>
+                <button data-gallery-filter="campeonatos" class="gallery-filter-btn px-6 py-2.5 rounded-full text-sm font-bold bg-wolf-card border border-white/10 text-gray-300 hover:border-wolf-magenta hover:text-white transition-all">
+                    Campeonatos
+                </button>
+                <button data-gallery-filter="entrenamientos" class="gallery-filter-btn px-6 py-2.5 rounded-full text-sm font-bold bg-wolf-card border border-white/10 text-gray-300 hover:border-wolf-purpleGlow hover:text-white transition-all">
+                    Entrenamientos
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal" id="gallery-grid">
+                <div class="gallery-item group relative overflow-hidden rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-cyan/60 transition-all duration-300 cursor-pointer" data-gallery-category="torneos" data-src="1000801003.jpg" data-caption="Categoría Menores en acción (Torneo Municipalidad de Cieneguilla)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="1000801003.jpg" alt="Categoría Menores en acción" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/161122/06b6d4?text=Wolves+Menores'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-wolf-black/95 via-wolf-black/30 to-transparent flex flex-col justify-end p-5">
+                        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-wolf-cyan/20 text-wolf-cyan text-[10px] font-bold uppercase tracking-wider mb-1.5">Torneos y Partidos</span>
+                        <p class="text-sm font-semibold text-white leading-snug">Categoría Menores en acción (Torneo Municipalidad de Cieneguilla)</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-cyan/60 transition-all duration-300 cursor-pointer" data-gallery-category="torneos" data-src="1000801004.jpg" data-caption="Conducción y velocidad en la cancha (Torneo Municipalidad de Cieneguilla)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="1000801004.jpg" alt="Conducción y velocidad en la cancha" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/161122/06b6d4?text=Wolves+Accion'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-wolf-black/95 via-wolf-black/30 to-transparent flex flex-col justify-end p-5">
+                        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-wolf-cyan/20 text-wolf-cyan text-[10px] font-bold uppercase tracking-wider mb-1.5">Torneos y Partidos</span>
+                        <p class="text-sm font-semibold text-white leading-snug">Conducción y velocidad en la cancha (Torneo Municipalidad de Cieneguilla)</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-cyan/60 transition-all duration-300 cursor-pointer" data-gallery-category="torneos" data-src="1000801010.jpg" data-caption="Ataque rápido y determinación en categoría juvenil (Torneo Municipalidad de Cieneguilla)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="1000801010.jpg" alt="Ataque rápido en categoría juvenil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/161122/9333ea?text=Wolves+Juvenil'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-wolf-black/95 via-wolf-black/30 to-transparent flex flex-col justify-end p-5">
+                        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-wolf-cyan/20 text-wolf-cyan text-[10px] font-bold uppercase tracking-wider mb-1.5">Torneos y Partidos</span>
+                        <p class="text-sm font-semibold text-white leading-snug">Ataque rápido y determinación en categoría juvenil (Torneo Municipalidad de Cieneguilla)</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-cyan/60 transition-all duration-300 cursor-pointer" data-gallery-category="torneos" data-src="1000801012.jpg" data-caption="Juego en equipo frente a rivales de Lurigancho (Torneo Municipalidad de Cieneguilla)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="1000801012.jpg" alt="Juego en equipo frente a Lurigancho" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/161122/06b6d4?text=Wolves+vs+Lurigancho'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-wolf-black/95 via-wolf-black/30 to-transparent flex flex-col justify-end p-5">
+                        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-wolf-cyan/20 text-wolf-cyan text-[10px] font-bold uppercase tracking-wider mb-1.5">Torneos y Partidos</span>
+                        <p class="text-sm font-semibold text-white leading-snug">Juego en equipo frente a rivales de Lurigancho (Torneo Municipalidad de Cieneguilla)</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-magenta/60 transition-all duration-300 cursor-pointer" data-gallery-category="campeonatos" data-src="1000801025.jpg" data-caption="¡Campeones! Levantando la copa en equipo (Torneo Municipalidad de Cieneguilla)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="1000801025.jpg" alt="Campeones levantando la copa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/161122/ec4899?text=Campeones+Wolves'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-wolf-black/95 via-wolf-black/30 to-transparent flex flex-col justify-end p-5">
+                        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-wolf-magenta/20 text-wolf-magenta text-[10px] font-bold uppercase tracking-wider mb-1.5">Campeonatos</span>
+                        <p class="text-sm font-semibold text-white leading-snug">¡Campeones! Levantando la copa en equipo (Torneo Municipalidad de Cieneguilla)</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-purpleGlow/60 transition-all duration-300 cursor-pointer" data-gallery-category="entrenamientos" data-src="1000802773.jpg" data-caption="Equipo Femenino Wolves Basketball junto a su entrenador">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="1000802773.jpg" alt="Equipo Femenino Wolves Basketball" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/161122/9333ea?text=Wolves+Femenino'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-wolf-black/95 via-wolf-black/30 to-transparent flex flex-col justify-end p-5">
+                        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-wolf-purple/30 text-purple-300 text-[10px] font-bold uppercase tracking-wider mb-1.5">Entrenamientos</span>
+                        <p class="text-sm font-semibold text-white leading-snug">Equipo Femenino Wolves Basketball junto a su entrenador</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-magenta/60 transition-all duration-300 cursor-pointer" data-gallery-category="campeonatos" data-src="1000780128.jpg" data-caption="Campeonas Somos Basket 24/7 - Equipo Revelación 2026">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="1000780128.jpg" alt="Campeonas Somos Basket 24/7" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/161122/ec4899?text=Somos+Basket+24/7'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-wolf-black/95 via-wolf-black/30 to-transparent flex flex-col justify-end p-5">
+                        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-wolf-magenta/20 text-wolf-magenta text-[10px] font-bold uppercase tracking-wider mb-1.5">Campeonatos</span>
+                        <p class="text-sm font-semibold text-white leading-snug">Campeonas Somos Basket 24/7 - Equipo Revelación 2026</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-magenta/60 transition-all duration-300 cursor-pointer" data-gallery-category="campeonatos" data-src="1000780116.jpg" data-caption="Campeona con medalla y trofeo Somos Basket 24/7 (Equipo Revelación 2026)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="1000780116.jpg" alt="Campeona con medalla y trofeo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/161122/ec4899?text=Trofeo+2026'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-wolf-black/95 via-wolf-black/30 to-transparent flex flex-col justify-end p-5">
+                        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-wolf-magenta/20 text-wolf-magenta text-[10px] font-bold uppercase tracking-wider mb-1.5">Campeonatos</span>
+                        <p class="text-sm font-semibold text-white leading-snug">Campeona con medalla y trofeo Somos Basket 24/7 (Equipo Revelación 2026)</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item group relative overflow-hidden rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-purpleGlow/60 transition-all duration-300 cursor-pointer" data-gallery-category="entrenamientos" data-src="1000775431.jpg" data-caption="Charla técnica e hidratación con el entrenador durante el partido (Basket 24/7)">
+                    <div class="aspect-[4/3] overflow-hidden">
+                        <img src="1000775431.jpg" alt="Charla técnica e hidratación" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/161122/9333ea?text=Charla+Tecnica'">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-wolf-black/95 via-wolf-black/30 to-transparent flex flex-col justify-end p-5">
+                        <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-wolf-purple/30 text-purple-300 text-[10px] font-bold uppercase tracking-wider mb-1.5">Entrenamientos</span>
+                        <p class="text-sm font-semibold text-white leading-snug">Charla técnica e hidratación con el entrenador durante el partido (Basket 24/7)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <button id="lightbox-close" aria-label="Cerrar visor" class="absolute top-5 right-5 p-3 rounded-full bg-white/10 hover:bg-wolf-magenta text-white transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="max-w-4xl w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Vista ampliada" class="max-h-[75vh] w-auto rounded-2xl border border-white/20 shadow-2xl object-contain">
+            <p id="lightbox-caption" class="text-center text-white text-sm sm:text-base font-medium mt-4 px-4"></p>
+        </div>
+    </div>
+
+    <!-- 6. SEDE Y HORARIOS -->
+    <section id="sede-horarios" class="py-24 bg-wolf-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch reveal">
+                <div class="neon-border-gradient p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+                            <i data-lucide="map-pin" class="w-7 h-7 text-wolf-magenta"></i>
+                            <h3 class="font-display text-3xl font-bold text-white tracking-wide">SEDE PRINCIPAL</h3>
+                        </div>
+                        <p class="text-gray-300 text-lg font-semibold">Losa Zona E (Parque Pétreo), Cieneguilla, Lima, Perú.</p>
+                        <a href="https://maps.google.com/?q=Parque+Petreo+Cieneguilla+Lima" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-semibold text-wolf-cyan hover:underline mt-3">
+                            Ver en Google Maps <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mt-6">
+                        Contamos con espacios dedicados para cada grupo de edad y nivel. Prepárate para nuestra próxima temporada de verano con entrenamientos dinámicos y partidos amistosos.
+                    </p>
+                </div>
+
+                <div class="neon-border-gradient p-8">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="calendar-clock" class="w-7 h-7 text-wolf-cyan"></i>
+                            <h3 class="font-display text-3xl font-bold text-white tracking-wide">HORARIOS DE ENTRENAMIENTO</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-wolf-magenta/20 text-wolf-magenta text-xs font-bold uppercase">Verano 2027</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-white/5">
+                            <div>
+                                <div class="font-bold text-white">Formativas (U10 - U12)</div>
+                                <div class="text-xs text-gray-400">Turnos mañana y tarde disponibles</div>
+                            </div>
+                            <span class="text-xs font-bold text-wolf-cyan uppercase">Por confirmar</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-white/5">
+                            <div>
+                                <div class="font-bold text-white">Juveniles (U14 - U19)</div>
+                                <div class="text-xs text-gray-400">Entrenamiento físico y táctico</div>
+                            </div>
+                            <span class="text-xs font-bold text-wolf-cyan uppercase">Por confirmar</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 rounded-xl bg-white/5">
+                            <div>
+                                <div class="font-bold text-white">Mayores (U23 / Libre)</div>
+                                <div class="text-xs text-gray-400">Preparación para ligas</div>
+                            </div>
+                            <span class="text-xs font-bold text-wolf-cyan uppercase">Por confirmar</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-6 italic">
+                        * Nota: Los horarios oficiales de la <strong class="text-white">Temporada Verano 2027</strong> se publicarán próximamente. Escríbenos por WhatsApp para reservar tu cupo.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. REGLAMENTO BÁSICO DEL CLUB -->
+    <section id="reglas" class="py-24 bg-wolf-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-wolf-purpleGlow font-bold text-sm uppercase tracking-widest">Cultura de Club</span>
+                <h2 class="font-display text-5xl sm:text-6xl font-bold uppercase text-white mt-1">Reglamento Básico</h2>
+                <p class="text-gray-400 mt-2">La disciplina fuera de la cancha refleja el respeto dentro de ella.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                <div class="bg-wolf-card border border-white/10 rounded-2xl p-6 hover:border-wolf-purpleGlow transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-wolf-purple/20 text-purple-300 flex items-center justify-center mb-4">
+                        <i data-lucide="calendar-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-lg mb-2">Mensualidad</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Pago puntual dentro de los <strong class="text-white">primeros 4 días</strong> de cada mes.</p>
+                </div>
+
+                <div class="bg-wolf-card border border-white/10 rounded-2xl p-6 hover:border-wolf-cyan transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-wolf-cyan/20 text-wolf-cyan flex items-center justify-center mb-4">
+                        <i data-lucide="id-card" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-lg mb-2">Documentación</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed"><strong class="text-white">DNI obligatorio</strong> para torneos, ligas y registro oficial del club.</p>
+                </div>
+
+                <div class="bg-wolf-card border border-white/10 rounded-2xl p-6 hover:border-wolf-magenta transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-wolf-magenta/20 text-wolf-magenta flex items-center justify-center mb-4">
+                        <i data-lucide="shirt" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-lg mb-2">Indumentaria</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Uniforme oficial o <strong class="text-white">short negro con medias negras</strong> en entrenamientos.</p>
+                </div>
+
+                <div class="bg-wolf-card border border-white/10 rounded-2xl p-6 hover:border-wolf-purpleGlow transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-wolf-purple/20 text-purple-300 flex items-center justify-center mb-4">
+                        <i data-lucide="handshake" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-lg mb-2">Compromiso</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Puntualidad en los pagos de <strong class="text-white">arbitraje e inscripciones</strong> a torneos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CONTACTO E INSCRIPCIONES -->
+    <section id="inscripciones" class="py-24 bg-wolf-black relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-wolf-purple/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-wolf-magenta font-bold text-sm uppercase tracking-widest">Inscripciones Verano 2027</span>
+                    <h2 class="font-display text-5xl sm:text-6xl font-bold uppercase text-white leading-none">Únete a la Manada Hoy</h2>
+                    <p class="text-gray-300 text-base">
+                        ¿Listo para dar el siguiente paso? Completa el formulario de pre-inscripción o contáctanos directamente por WhatsApp.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <a href="https://wa.me/51936132267?text=Hola%20Team%20Wolves%20Cieneguilla%2C%20quiero%20inscribir%20a%20un%20jugador" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-[#25D366]/10 border border-[#25D366]/40 hover:bg-[#25D366]/20 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-[#25D366] text-wolf-black flex items-center justify-center shrink-0">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-bold text-[#25D366] uppercase tracking-wider">WhatsApp Directo</div>
+                                <div class="text-xl font-bold text-white group-hover:underline">936 132 267</div>
+                            </div>
+                        </a>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="https://instagram.com/Wolves.Oficial14" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-magenta transition-all">
+                                <i data-lucide="instagram" class="w-5 h-5 text-wolf-magenta"></i>
+                                <div class="text-xs">
+                                    <div class="text-gray-400">Instagram</div>
+                                    <div class="font-bold text-white">@Wolves.Oficial14</div>
+                                </div>
+                            </a>
+                            <a href="https://tiktok.com/@Wolves.Oficial14" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-4 rounded-2xl bg-wolf-card border border-white/10 hover:border-wolf-cyan transition-all">
+                                <i data-lucide="music-2" class="w-5 h-5 text-wolf-cyan"></i>
+                                <div class="text-xs">
+                                    <div class="text-gray-400">TikTok</div>
+                                    <div class="font-bold text-white">@Wolves.Oficial14</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="neon-border-gradient p-8">
+                        <h3 class="font-display text-3xl font-bold text-white mb-6">PRE-INSCRIPCIÓN RÁPIDA</h3>
+                        <form id="registration-form" class="space-y-5">
+                            <div>
+                                <label for="player-name" class="block text-sm font-semibold text-gray-300 mb-2">Nombre del Jugador</label>
+                                <input type="text" id="player-name" required placeholder="Ej: Mateo Ramírez" class="w-full px-4 py-3.5 rounded-xl bg-wolf-dark border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-wolf-cyan transition-colors">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="player-category" class="block text-sm font-semibold text-gray-300 mb-2">Edad / Categoría</label>
+                                    <select id="player-category" required class="w-full px-4 py-3.5 rounded-xl bg-wolf-dark border border-white/15 text-white focus:outline-none focus:border-wolf-cyan transition-colors">
+                                        <option value="" disabled selected>Selecciona una categoría</option>
+                                        <option value="U10 Mixto">U10 Mixto (Formativa)</option>
+                                        <option value="U11">U11 (Formativa)</option>
+                                        <option value="U12 Mixto / Femenino">U12 Mixto / Femenino</option>
+                                        <option value="U14 / U15 Varones">U14 / U15 Varones</option>
+                                        <option value="U16 / U17 Varones">U16 / U17 Varones</option>
+                                        <option value="U17 / U19 Femenino">U17 / U19 Femenino</option>
+                                        <option value="U23 / Damas Libre / Libre">U23 / Damas Libre / Libre</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="guardian-phone" class="block text-sm font-semibold text-gray-300 mb-2">Teléfono del Apoderado / Jugador</label>
+                                    <input type="tel" id="guardian-phone" required placeholder="Ej: 987 654 321" class="w-full px-4 py-3.5 rounded-xl bg-wolf-dark border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-wolf-cyan transition-colors">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl font-bold text-base bg-gradient-to-r from-wolf-purple via-wolf-magenta to-wolf-cyan text-white shadow-lg shadow-wolf-purple/30 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                Enviar Pre-inscripción
+                            </button>
+                        </form>
+
+                        <div id="form-success" class="hidden mt-6 p-5 rounded-xl bg-wolf-cyan/15 border border-wolf-cyan text-center">
+                            <div class="w-12 h-12 rounded-full bg-wolf-cyan text-wolf-black flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="check" class="w-7 h-7"></i>
+                            </div>
+                            <h4 class="font-bold text-white text-lg">¡Pre-inscripción recibida!</h4>
+                            <p id="success-message" class="text-sm text-gray-200 mt-1"></p>
+                            <a id="whatsapp-followup" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 px-5 py-2.5 rounded-lg bg-[#25D366] text-wolf-black font-bold text-sm hover:opacity-90 transition-opacity">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> Confirmar también por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-wolf-dark border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg overflow-hidden bg-wolf-dark p-0.5 border border-wolf-purpleGlow/50 shrink-0">
+                    <img src="1000773440.png" alt="Logo Oficial Team Wolves Cieneguilla" class="w-full h-full object-cover rounded" onerror="this.src='https://placehold.co/80x80/161122/ec4899?text=W'">
+                </div>
+                <div>
+                    <div class="font-display text-2xl font-bold tracking-wider text-white leading-none">TEAM WOLVES CIENEGUILLA</div>
+                    <p class="text-xs text-gray-400 mt-1">Losa Zona E (Parque Pétreo), Cieneguilla, Lima, Perú &bull; @Wolves.Oficial14</p>
+                </div>
+            </div>
+            <p class="text-xs text-gray-500">
+                &copy; 2026–2027 Team Wolves Cieneguilla. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const categoryCards = document.querySelectorAll('.category-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.getAttribute('data-filter');
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-gradient-to-r', 'from-wolf-purple', 'to-wolf-magenta', 'text-white', 'shadow-lg', 'shadow-wolf-purple/25');
+                    btn.classList.add('bg-wolf-card', 'border', 'border-white/10', 'text-gray-300');
+                });
+                button.classList.remove('bg-wolf-card', 'border', 'border-white/10', 'text-gray-300');
+                button.classList.add('bg-gradient-to-r', 'from-wolf-purple', 'to-wolf-magenta', 'text-white', 'shadow-lg', 'shadow-wolf-purple/25');
+
+                categoryCards.forEach(card => {
+                    const branch = card.getAttribute('data-branch');
+                    card.style.display = (filter === 'all' || branch === filter) ? 'block' : 'none';
+                });
+            });
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        const registrationForm = document.getElementById('registration-form');
+        const formSuccess = document.getElementById('form-success');
+        const successMessage = document.getElementById('success-message');
+        const whatsappFollowup = document.getElementById('whatsapp-followup');
+
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('player-name').value.trim();
+            const category = document.getElementById('player-category').value;
+            const phone = document.getElementById('guardian-phone').value.trim();
+            if (!name || !category || !phone) return;
+
+            successMessage.innerHTML = `Gracias, <strong>${name}</strong>. Registramos tu interés en la categoría <strong>${category}</strong>. Nos comunicaremos al <strong>${phone}</strong>.`;
+            const waText = encodeURIComponent(`Hola Team Wolves Cieneguilla, acabo de enviar mi pre-inscripción.\nNombre: ${name}\nCategoría: ${category}\nTeléfono: ${phone}`);
+            whatsappFollowup.href = `https://wa.me/51936132267?text=${waText}`;
+
+            registrationForm.reset();
+            formSuccess.classList.remove('hidden');
+            formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        const galleryFilterButtons = document.querySelectorAll('.gallery-filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        galleryFilterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.getAttribute('data-gallery-filter');
+                galleryFilterButtons.forEach(btn => {
+                    btn.classList.remove('bg-gradient-to-r', 'from-wolf-purple', 'to-wolf-magenta', 'text-white', 'shadow-lg', 'shadow-wolf-purple/25');
+                    btn.classList.add('bg-wolf-card', 'border', 'border-white/10', 'text-gray-300');
+                });
+                button.classList.remove('bg-wolf-card', 'border', 'border-white/10', 'text-gray-300');
+                button.classList.add('bg-gradient-to-r', 'from-wolf-purple', 'to-wolf-magenta', 'text-white', 'shadow-lg', 'shadow-wolf-purple/25');
+
+                galleryItems.forEach(item => {
+                    const category = item.getAttribute('data-gallery-category');
+                    item.style.display = (filter === 'all' || category === filter) ? 'block' : 'none';
+                });
+            });
+        });
+
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                lightboxImg.src = item.getAttribute('data-src');
+                lightboxCaption.textContent = item.getAttribute('data-caption');
+                lightbox.classList.remove('hidden');
+            });
+        });
+
+        const closeLightbox = () => {
+            lightbox.classList.add('hidden');
+            lightboxImg.src = '';
+        };
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+        });
+    </script>
+</body>
+</html>
